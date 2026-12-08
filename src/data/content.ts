@@ -3,6 +3,8 @@
  * The pages lay these out; they do not hold copy of their own.
  */
 
+import { totals } from './stations';
+
 /* ── Inicio ─────────────────────────────────────────────────────────────── */
 
 /** Hero headline: "Creamos …", one word at a time. */
@@ -168,7 +170,12 @@ export const interests = [
 /** Radio: el dato de cobertura y el proceso con que se compra. */
 export const radio = {
   text: 'Un medio que ha sido parte de nuestra historia y que sigue siendo parte del presente.',
-  figure: '+30',
+  /**
+   * Las emisoras del directorio, contadas: 35, las mismas que la hoja de
+   * tarifas 2027 (confirmado por la casa en diciembre de 2026). Así el dato
+   * no se separa de la lista si ésta cambia.
+   */
+  figure: String(totals.stations),
   figureLabel: 'Emisoras a nivel nacional',
   /** La tarifa publicada, servida desde `public/docs/`. */
   rateCard: '/docs/firmesa-tarifas-radio-2027.pdf',

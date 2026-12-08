@@ -20,15 +20,19 @@ export const site = {
    */
   phones: ['55 5250 7788', '55 5254 5937'] as readonly string[],
   emails: ['nacho@firmesa.com.mx'] as readonly string[],
-  /** Pendiente: la presentación deja el campo de WhatsApp en blanco. */
+  /** Vacío a propósito: la casa no publica WhatsApp (diciembre de 2026). */
   whatsapp: '',
   /**
-   * Pendiente: @firmesaoficial, que publicaba el sitio anterior, no es de la
-   * casa. En cuanto haya perfiles propios vuelven aquí y al `sameAs` del
-   * JSON-LD, que es donde un buscador los da por suyos.
+   * Vacío a propósito: la casa no publica redes (diciembre de 2026), y
+   * @firmesaoficial, que enlazaba el sitio anterior, no es suyo. Un perfil
+   * que se añada aquí aparece también en el `sameAs` del JSON-LD.
    */
   social: [] as readonly string[],
-  /** Form endpoint (Formspree, Netlify, etc.). Empty => falls back to the visitor's mail client. */
+  /**
+   * Form endpoint (Formspree, Netlify, etc.). Empty => falls back to the
+   * visitor's mail client, addressed to `emails[0]`, the inbox the client
+   * named for contact messages (December 2026).
+   */
   formEndpoint: '',
 } as const;
 
