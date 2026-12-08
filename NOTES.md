@@ -69,10 +69,13 @@ A station that gains an HTTPS stream only needs its `audio` field filled in, and
 
 ## Contact details
 
-- **Phone numbers, email and address are confirmed** and published: `55 5250 7788`,
-  `55 5254 5937`, `nacho@firmesa.com.mx`, Av. Ejército Nacional 552, Polanco, CDMX. They live in
-  `site.phones`, `site.emails` and `site.location`, and `/contacto` plus the `Base.astro`
-  structured data (`streetAddress`, `email`, two `ContactPoint`s) read from there.
+- **Phone numbers and email are confirmed** and published: `55 5250 7788`, `55 5254 5937`,
+  `nacho@firmesa.com.mx`. They live in `site.phones` and `site.emails`, and `/contacto` plus the
+  `Base.astro` structured data (`email`, two `ContactPoint`s) read from there.
+- **No street address** (client feedback, December 2026: "Eliminar nuestra dirección física").
+  `site.location` and the Ubicación row on `/contacto` are gone, and the structured data keeps
+  only the city. The address was Av. Ejército Nacional 552, Polanco, CDMX; note that the 2027 rate
+  sheet still prints it in its footer.
 - Only **one address** was confirmed, where the site live today shows two `@firmesa.com.mx`
   addresses. If the second should also be published, add it to `site.emails` — the page renders
   the list, so nothing else changes. The first entry is also what the contact form's mail-client

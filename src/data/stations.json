@@ -10,7 +10,19 @@
             "frequency": "97.5 FM",
             "callSign": "XHVSD",
             "stream": "https://xhvsd.com/",
-            "programming": "Variada"
+            "programming": "Variada",
+            "power": [
+              {
+                "callSign": "XHVSD",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              720.72,
+              940.17,
+              1369.83,
+              1827.21
+            ]
           }
         ],
         "lat": 25.0321,
@@ -28,7 +40,19 @@
             "stream": "http://www.xehz.com/jp.html",
             "programming": "Música Variada Grupera",
             "audio": "https://stream.zeno.fm/y8uxwx3je0nvv",
-            "gain": 0.47
+            "gain": 0.47,
+            "power": [
+              {
+                "callSign": "XHHZ",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              773.85,
+              1111.11,
+              1634.33,
+              2373.53
+            ]
           },
           {
             "name": "Súper Stereo 96",
@@ -37,14 +61,38 @@
             "stream": "http://www.superstereo96.com/jp.html",
             "programming": "Música en Inglés y Español",
             "audio": "https://stream.zeno.fm/rblur0tafwxuv",
-            "gain": 1.0
+            "gain": 1.0,
+            "power": [
+              {
+                "callSign": "XHPAZ",
+                "watts": 10000
+              }
+            ],
+            "rates": [
+              773.85,
+              1111.11,
+              1634.33,
+              2373.53
+            ]
           },
           {
             "name": "RADIANTE 91.1",
             "frequency": "91.1 FM",
             "callSign": "XHPLPZ",
-            "stream": "https://radiante.fm/radio",
-            "programming": "Música Variada"
+            "stream": "https://radiante.fm/la-paz",
+            "programming": "Música Variada",
+            "power": [
+              {
+                "callSign": "XHPLPZ",
+                "watts": 13000
+              }
+            ],
+            "rates": [
+              492.03,
+              611.0,
+              772.7,
+              904.37
+            ]
           }
         ],
         "lat": 24.1423,
@@ -59,8 +107,20 @@
             "name": "RADIANTE 89.1",
             "frequency": "89.1 FM",
             "callSign": "XHPSJC",
-            "stream": "https://loscabos.radiante.fm/radio",
-            "programming": "Noticieros, Programas Hablados, Música Variada"
+            "stream": "https://radiante.fm/los-cabos",
+            "programming": "Noticieros, Programas Hablados, Música Variada",
+            "power": [
+              {
+                "callSign": "XHPSJC",
+                "watts": 3000
+              }
+            ],
+            "rates": [
+              688.38,
+              912.45,
+              1374.45,
+              1824.9
+            ]
           }
         ],
         "lat": 23.0541,
@@ -73,9 +133,21 @@
         "stations": [
           {
             "name": "Radio Cachanía",
-            "frequency": "1320 AM / 91.7 FM",
-            "callSign": "XESR/XHESR",
-            "programming": "Variada"
+            "frequency": "91.7 FM",
+            "callSign": "XHESR",
+            "programming": "Variada",
+            "power": [
+              {
+                "callSign": "XHESR",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              547.47,
+              1091.47,
+              1608.91,
+              2158.7
+            ]
           }
         ],
         "lat": 27.3404,
@@ -98,13 +170,52 @@
             "stream": "http://extremocintalapa.com/player/extremocintalapa.html",
             "programming": "Pop, Grupera, Banda y Tropical",
             "audio": "https://stream.freepi.io:8316/live",
-            "gain": 0.64
+            "gain": 0.64,
+            "power": [
+              {
+                "callSign": "XHEIN",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              437.75,
+              575.19,
+              792.33,
+              1008.32
+            ]
           }
         ],
         "lat": 16.6839,
         "lon": -93.7181,
         "x": 776.6,
         "y": 570.5
+      },
+      {
+        "city": "Comitán",
+        "stations": [
+          {
+            "name": "Extremo",
+            "frequency": "99.1 FM",
+            "callSign": "XHUI",
+            "programming": "Música Pop, Tropical y Grupera",
+            "power": [
+              {
+                "callSign": "XHUI",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              339.41,
+              452.55,
+              678.83,
+              905.1
+            ]
+          }
+        ],
+        "lat": 16.2515,
+        "lon": -92.1342,
+        "x": 830.3,
+        "y": 582.2
       },
       {
         "city": "Pichucalco",
@@ -116,7 +227,19 @@
             "stream": "http://www.radionucleo.com/player/kebuenapichucalco.htm",
             "programming": "Música Pop, Grupera, Banda, Tropical y Noticiero",
             "audio": "https://stream.freepi.io:8304/live",
-            "gain": 1.0
+            "gain": 1.0,
+            "power": [
+              {
+                "callSign": "XHEOB",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              437.75,
+              575.19,
+              792.33,
+              1008.32
+            ]
           }
         ],
         "lat": 17.51,
@@ -134,7 +257,19 @@
             "stream": "http://supremaradio.com/reproduceWM.html",
             "programming": "Música Variada y Noticias",
             "audio": "https://streamingcwsradio30.com/8146/stream",
-            "gain": 0.32
+            "gain": 0.32,
+            "power": [
+              {
+                "callSign": "XHWM",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              421.57,
+              549.78,
+              846.62,
+              1120.35
+            ]
           }
         ],
         "lat": 16.7301,
@@ -152,7 +287,19 @@
             "stream": "http://kebuenatapachula.com/",
             "programming": "Música Grupero, Banda y Tropical",
             "audio": "https://stream.freepi.io/8312/live",
-            "gain": 0.74
+            "gain": 0.74,
+            "power": [
+              {
+                "callSign": "XHETS",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              575.19,
+              807.35,
+              1037.19,
+              1268.19
+            ]
           }
         ],
         "lat": 14.9107,
@@ -170,7 +317,19 @@
             "stream": "http://extremotonala.com/",
             "programming": "Música Variada y Noticias",
             "audio": "https://stream.freepi.io:8320/live",
-            "gain": 0.48
+            "gain": 0.48,
+            "power": [
+              {
+                "callSign": "XHDB",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              437.75,
+              575.19,
+              792.33,
+              1009.47
+            ]
           }
         ],
         "lat": 16.0916,
@@ -184,11 +343,23 @@
           {
             "name": "TG La Grande",
             "frequency": "90.3 FM",
-            "callSign": "XHTG/XETG",
+            "callSign": "XHTG",
             "stream": "http://www.latg.mx/",
             "programming": "Música Pop en Español e Inglés, Noticias",
             "audio": "https://stream.freepi.io/8302/live",
-            "gain": 0.21
+            "gain": 0.21,
+            "power": [
+              {
+                "callSign": "XHTG",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              575.19,
+              689.53,
+              977.13,
+              1152.69
+            ]
           }
         ],
         "lat": 16.7536,
@@ -202,6 +373,36 @@
     "state": "Chihuahua",
     "cities": [
       {
+        "city": "Chihuahua",
+        "stations": [
+          {
+            "name": "Antena 102.5",
+            "frequency": "102.5 FM",
+            "callSign": "XHES",
+            "stream": "https://antenafm.mx/",
+            "programming": "Programas de Contenido Noticioso, Música Moderna en Español",
+            "audio": "https://streamingcwsradio30.com:7093/stream",
+            "gain": 0.74,
+            "power": [
+              {
+                "callSign": "XHES",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              579.81,
+              775.0,
+              1163.09,
+              1547.7
+            ]
+          }
+        ],
+        "lat": 28.6353,
+        "lon": -106.0889,
+        "x": 376.6,
+        "y": 163.3
+      },
+      {
         "city": "Ciudad Cuauhtémoc",
         "stations": [
           {
@@ -211,7 +412,19 @@
             "stream": "http://www.likefm.com.mx/",
             "programming": "Música Moderna y Los Nuevos Clásicos en Español e Inglés",
             "audio": "https://streamingcwsradio30.com:7085/stream",
-            "gain": 1.0
+            "gain": 1.0,
+            "power": [
+              {
+                "callSign": "XHDT",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              408.87,
+              544.0,
+              813.12,
+              1085.7
+            ]
           }
         ],
         "lat": 28.4063,
@@ -229,7 +442,19 @@
             "stream": "http://www.likefm.com.mx/",
             "programming": "Música Pop en Español e Inglés",
             "audio": "https://streamingcwsradio30.com:7082/stream",
-            "gain": 0.42
+            "gain": 0.42,
+            "power": [
+              {
+                "callSign": "XHBN",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              408.87,
+              528.99,
+              770.38,
+              1015.25
+            ]
           },
           {
             "name": "La Caliente",
@@ -238,7 +463,19 @@
             "stream": "http://www.lacalientefm.com.mx/",
             "programming": "Música Regional Mexicana",
             "audio": "https://streamingcwsradio30.com:7077/stream",
-            "gain": 0.61
+            "gain": 0.61,
+            "power": [
+              {
+                "callSign": "XHHM",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              408.87,
+              528.99,
+              770.38,
+              1015.25
+            ]
           }
         ],
         "lat": 28.1901,
@@ -256,53 +493,35 @@
             "stream": "http://www.radiomadera.com/",
             "programming": "Música Regional Mexicana",
             "audio": "https://streamingcwsradio30.com:7113/stream",
-            "gain": 0.56
+            "gain": 0.56,
+            "power": [
+              {
+                "callSign": "XESW",
+                "watts": 5000
+              },
+              {
+                "callSign": "XHESW",
+                "watts": 10000
+              }
+            ],
+            "rates": [
+              408.87,
+              528.99,
+              770.38,
+              1015.25
+            ]
           }
         ],
         "lat": 29.1927,
         "lon": -108.1433,
         "x": 315.0,
         "y": 141.7
-      },
-      {
-        "city": "Chihuahua",
-        "stations": [
-          {
-            "name": "Antena 102.5",
-            "frequency": "102.5 FM",
-            "callSign": "XHES",
-            "stream": "https://antenafm.mx/",
-            "programming": "Programas de Contenido Noticioso, Música Moderna en Español",
-            "audio": "https://streamingcwsradio30.com:7093/stream",
-            "gain": 0.74
-          }
-        ],
-        "lat": 28.6353,
-        "lon": -106.0889,
-        "x": 376.6,
-        "y": 163.3
       }
     ]
   },
   {
     "state": "Coahuila",
     "cities": [
-      {
-        "city": "Monclova",
-        "stations": [
-          {
-            "name": "La Mera Ley 104.9",
-            "frequency": "104.9 FM",
-            "callSign": "XHMDA",
-            "stream": "http://grmradio.com.mx/",
-            "programming": "Música Variada Grupera"
-          }
-        ],
-        "lat": 26.9069,
-        "lon": -101.4206,
-        "x": 518.8,
-        "y": 224.9
-      },
       {
         "city": "Sabinas",
         "stations": [
@@ -313,7 +532,19 @@
             "stream": "http://radioxebx.com/",
             "programming": "Música Regional Mexicana",
             "audio": "https://streamingcwsradio30.com:7112/stream",
-            "gain": 0.58
+            "gain": 0.58,
+            "power": [
+              {
+                "callSign": "XHBX",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              615.62,
+              822.36,
+              1231.23,
+              1640.1
+            ]
           },
           {
             "name": "LIKE FM",
@@ -322,7 +553,19 @@
             "stream": "http://www.likefm.com.mx/",
             "programming": "Música Moderna y los Nuevos Clásicos en Español e Inglés",
             "audio": "https://streamingcwsradio30.com:7080/stream",
-            "gain": 0.72
+            "gain": 0.72,
+            "power": [
+              {
+                "callSign": "XHESCC",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              615.62,
+              822.36,
+              1231.23,
+              1640.1
+            ]
           }
         ],
         "lat": 27.8559,
@@ -343,7 +586,23 @@
             "frequency": "1500 AM / 90.7 FM",
             "callSign": "XHFL / XEFL",
             "stream": "http://radiosantafe.mx/",
-            "programming": "Balada Pop en Español, Noticieros, Entrevistas"
+            "programming": "Balada Pop en Español, Noticieros, Entrevistas",
+            "power": [
+              {
+                "callSign": "XHFL",
+                "watts": 10000
+              },
+              {
+                "callSign": "XEFL",
+                "watts": 5000
+              }
+            ],
+            "rates": [
+              207.9,
+              438.9,
+              662.97,
+              887.04
+            ]
           }
         ],
         "lat": 21.0186,
@@ -358,7 +617,19 @@
             "name": "La Estación que se Escucha",
             "frequency": "1260 AM",
             "callSign": "XEZH",
-            "programming": "Español-Grupera"
+            "programming": "Español-Grupera",
+            "power": [
+              {
+                "callSign": "XEZH",
+                "watts": 1000
+              }
+            ],
+            "rates": [
+              433.12,
+              623.7,
+              990.99,
+              1230.08
+            ]
           }
         ],
         "lat": 20.5698,
@@ -372,30 +643,25 @@
     "state": "Guerrero",
     "cities": [
       {
-        "city": "Arcelia",
-        "stations": [
-          {
-            "name": "La Poderosa Voz del Sur",
-            "frequency": "1450 AM",
-            "callSign": "XERY",
-            "stream": "https://www.radioarcelia1450.com/",
-            "programming": "Música Variada"
-          }
-        ],
-        "lat": 18.3177,
-        "lon": -100.282,
-        "x": 557.5,
-        "y": 521.4
-      },
-      {
         "city": "Ciudad Altamirano",
         "stations": [
           {
             "name": "XEXY “LA Y”",
             "frequency": "780 AM",
             "callSign": "XEXY",
-            "stream": "https://www.radioxexy780.com/",
-            "programming": "Música Variada"
+            "programming": "Música Variada",
+            "power": [
+              {
+                "callSign": "XEXY",
+                "watts": 2500
+              }
+            ],
+            "rates": [
+              471.24,
+              563.64,
+              658.35,
+              753.06
+            ]
           }
         ],
         "lat": 18.3566,
@@ -411,14 +677,19 @@
             "frequency": "101.9 FM",
             "callSign": "XHUQ",
             "stream": "https://variedadesfm.com.mx/",
-            "programming": "Música Variada"
-          },
-          {
-            "name": "La 98.5 FM… Siente el Beat",
-            "frequency": "98.5 FM",
-            "callSign": "XHZHO",
-            "stream": "http://beatfm.mx/",
-            "programming": "Música Rock, Pop Inglés y Español 80’s, 90’s y 2000’s"
+            "programming": "Música Variada",
+            "power": [
+              {
+                "callSign": "XHUQ",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              349.96,
+              470.08,
+              704.55,
+              936.71
+            ]
           }
         ],
         "lat": 17.6434,
@@ -438,8 +709,20 @@
             "name": "Radiante 98.3",
             "frequency": "98.3 FM",
             "callSign": "XHPVBB",
-            "stream": "https://radiante.fm/radio",
-            "programming": "Música Variada, Noticieros, Programas Hablados"
+            "stream": "https://radiante.fm/puerto-vallarta",
+            "programming": "Música Variada, Noticieros, Programas Hablados",
+            "power": [
+              {
+                "callSign": "XHPVBB",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              330.33,
+              479.32,
+              709.17,
+              977.13
+            ]
           }
         ],
         "lat": 20.617,
@@ -453,6 +736,33 @@
     "state": "Michoacán",
     "cities": [
       {
+        "city": "Jiquilpan",
+        "stations": [
+          {
+            "name": "Súper Éxitos 1290",
+            "frequency": "1290 AM",
+            "callSign": "XEIX",
+            "programming": "Música Moderna en Español",
+            "power": [
+              {
+                "callSign": "XEIX",
+                "watts": 1000
+              }
+            ],
+            "rates": [
+              217.14,
+              273.74,
+              304.92,
+              547.47
+            ]
+          }
+        ],
+        "lat": 19.994,
+        "lon": -102.7183,
+        "x": 477.6,
+        "y": 463.6
+      },
+      {
         "city": "Sahuayo",
         "stations": [
           {
@@ -462,7 +772,19 @@
             "stream": "http://promoradio.com.mx/radio-impacto-1450/",
             "programming": "Música Variada Tropical y Noticias",
             "audio": "https://stream11.mexiserver.com:9026/stream",
-            "gain": 0.17
+            "gain": 0.17,
+            "power": [
+              {
+                "callSign": "XERNB",
+                "watts": 1000
+              }
+            ],
+            "rates": [
+              459.69,
+              613.3,
+              924.0,
+              1230.08
+            ]
           }
         ],
         "lat": 20.057,
@@ -479,18 +801,40 @@
         "city": "Tuxtepec",
         "stations": [
           {
-            "name": "FM Globo",
+            "name": "Universal FM",
             "frequency": "96.9 FM",
             "callSign": "XHUH",
-            "stream": "https://fmglobo.com/tuxtepec/",
-            "programming": "Música Juvenil, Noticias"
+            "programming": "Música Juvenil, Noticias",
+            "power": [
+              {
+                "callSign": "XHUH",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              459.69,
+              702.24,
+              925.15,
+              1144.61
+            ]
           },
           {
             "name": "La Mejor FM",
             "frequency": "106.5 FM",
             "callSign": "XHXP",
-            "stream": "https://lamejor.com.mx/tuxtepec/",
-            "programming": "Música Grupera, Tropical"
+            "programming": "Música Grupera, Tropical",
+            "power": [
+              {
+                "callSign": "XHXP",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              300.3,
+              384.62,
+              585.59,
+              771.54
+            ]
           }
         ],
         "lat": 18.0883,
@@ -513,7 +857,37 @@
             "stream": "http://radionucleo.com/player/kebuenavilla/",
             "programming": "Música Grupera, Tropical y Banda",
             "audio": "https://stream.freepi.io:8328/live",
-            "gain": 0.79
+            "gain": 0.79,
+            "power": [
+              {
+                "callSign": "XHQQQ",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              641.02,
+              854.7,
+              1282.05,
+              1709.4
+            ]
+          },
+          {
+            "name": "Extremo FM",
+            "frequency": "97.3 FM",
+            "callSign": "XHVB",
+            "programming": "Música Popular, Éxitos Comprobados",
+            "power": [
+              {
+                "callSign": "XHVB",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              582.75,
+              777.0,
+              1165.5,
+              1554.0
+            ]
           }
         ],
         "lat": 17.9862,
@@ -534,14 +908,19 @@
             "frequency": "101.7 FM",
             "callSign": "XHAR",
             "stream": "https://grupoasradio.com/estacion?sigla=XHAR",
-            "programming": "Folklórico-Ranchera"
-          },
-          {
-            "name": "Boom FM",
-            "frequency": "104.7 FM",
-            "callSign": "XHERP",
-            "stream": "https://grupoasradio.com/estacion?sigla=XHERP",
-            "programming": "Inglés de Catálogo"
+            "programming": "Folklórico-Ranchera",
+            "power": [
+              {
+                "callSign": "XHAR",
+                "watts": 12500
+              }
+            ],
+            "rates": [
+              908.99,
+              1212.75,
+              1816.82,
+              2424.34
+            ]
           }
         ],
         "lat": 22.2852,
@@ -562,7 +941,21 @@
             "frequency": "99.7 FM",
             "callSign": "XHPB",
             "stream": "https://www.marfm.com/",
-            "programming": "Éxitos Clásicos en Inglés"
+            "programming": "Éxitos Clásicos en Inglés",
+            "audio": "https://stream.zeno.fm/eyh5yzn3f78uv",
+            "gain": 0.56,
+            "power": [
+              {
+                "callSign": "XHPB",
+                "watts": 120000
+              }
+            ],
+            "rates": [
+              554.4,
+              738.04,
+              1107.64,
+              1477.24
+            ]
           }
         ],
         "lat": 19.1046,
@@ -578,13 +971,62 @@
             "frequency": "93.9 FM",
             "callSign": "XHTXA",
             "stream": "https://www.soyfm.com/",
-            "programming": "Pop Inglés y Español"
+            "programming": "Pop Inglés y Español",
+            "audio": "https://stream.zeno.fm/0f3dzzp3f78uv",
+            "gain": 0.63,
+            "power": [
+              {
+                "callSign": "XHTXA",
+                "watts": 30000
+              }
+            ],
+            "rates": [
+              363.82,
+              485.1,
+              727.65,
+              970.2
+            ]
           }
         ],
         "lat": 20.9578,
         "lon": -97.4081,
         "x": 649.1,
         "y": 428.0
+      }
+    ]
+  },
+  {
+    "state": "Zacatecas",
+    "cities": [
+      {
+        "city": "Río Grande",
+        "stations": [
+          {
+            "name": "La Grande",
+            "frequency": "97.1 FM",
+            "callSign": "XHZC",
+            "stream": "http://www.laradiogrande.com/",
+            "programming": "Música Grupera, Tropical y Banda",
+            "audio": "https://radioforte.com/8004/stream",
+            "gain": 0.36,
+            "power": [
+              {
+                "callSign": "XHZC",
+                "watts": 25000
+              }
+            ],
+            "rates": [
+              641.02,
+              854.7,
+              1282.05,
+              1709.4
+            ]
+          }
+        ],
+        "lat": 23.8261,
+        "lon": -103.0303,
+        "x": 468.4,
+        "y": 331.2
       }
     ]
   }

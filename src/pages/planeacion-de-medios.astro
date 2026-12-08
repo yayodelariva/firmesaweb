@@ -4,11 +4,11 @@ import Backdrop from '../components/Backdrop.astro';
 import BandHeading from '../components/BandHeading.astro';
 import Outline from '../components/Outline.astro';
 import Loops from '../components/Loops.astro';
+import Bullets from '../components/Bullets.astro';
 import {
   massBestSellers,
   services,
   formats,
-  media,
   radio,
   movingMedia,
   movingMediaTraits,
@@ -17,48 +17,21 @@ import { url } from '../lib/links';
 ---
 
 <Base
-  title="Medios Masivos"
-  path="/medios-masivos/"
-  description="Nuestra base es el radio y nuestra capacidad es mucho mayor: campañas en radio con presencia nacional, parabuses y exterior, aviones, autobuses e impresos."
+  title="Planeación de Medios"
+  path="/planeacion-de-medios/"
+  description="Nuestra base es el radio y nuestra capacidad es mucho mayor: campañas en radio con presencia nacional, parabuses y exterior, aviones, autobuses y suplementos."
 >
   <section class="relative overflow-hidden bg-brand-800">
     <Loops class="text-white" opacity={0.2} tilt={-20} zoom={0.7} position="18% 50%" />
     <div class="absolute inset-0 band opacity-95"></div>
 
     <div class="wrapper relative py-20 text-center md:py-28">
-      <p class="pill mx-auto text-white/75">Medios Masivos</p>
+      <p class="pill mx-auto text-white/75">Planeación de Medios</p>
       <h1 class="statement mx-auto mt-8 max-w-4xl text-xl text-white md:text-4xl">
         Nuestra base es el radio<br />
         <span class="font-normal tracking-[0.06em]">Nuestra capacidad es mucho mayor</span>
       </h1>
       <p class="pill mx-auto mt-10 text-white/85">Entendemos los medios desde su esencia</p>
-    </div>
-  </section>
-
-  <section class="bg-white">
-    <div class="wrapper py-16 md:py-20">
-      <p class="pill w-fit text-brand-500">Nuestros medios</p>
-
-      <ul class="reveal mt-10 max-w-3xl space-y-3">
-        {
-          media.map(({ title, section }, i) => (
-            <li class="border-b border-brand-500/20" style={`--i: ${i}`}>
-              <a
-                href={section}
-                class="group flex items-baseline justify-between gap-4 pb-4 text-lg uppercase tracking-[0.1em] text-brand-500 transition-colors hover:text-brand-700 md:text-xl"
-              >
-                <span class:list={[i % 2 === 0 ? 'font-extrabold' : 'font-light']}>{title}</span>
-                <span
-                  aria-hidden="true"
-                  class="font-normal text-brand-500/40 transition-transform group-hover:translate-y-1"
-                >
-                  ↓
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </section>
 
@@ -80,11 +53,12 @@ import { url } from '../lib/links';
         </p>
 
         <div class="mt-10 flex flex-wrap gap-4">
-          <a href={url('/estaciones/')} class="btn btn-light">Cobertura</a>
+          <a href={url('/radio/')} class="btn btn-light">Estaciones y cobertura</a>
           <a href={url(radio.rateCard)} download class="btn btn-ghost">
-            Tarifas
-            <span class="sr-only">— hoja de tarifas de radio 2025, PDF</span>
+            Tarifas 2027
+            <span class="sr-only">— hoja de tarifas de radio, PDF</span>
           </a>
+          <a href={url('/radio/#radio-digital')} class="btn btn-ghost">Radio digital</a>
         </div>
       </div>
 
@@ -119,14 +93,12 @@ import { url } from '../lib/links';
               <h3 class="on-photo relative text-sm font-black uppercase tracking-[0.16em] text-white">
                 {title}
               </h3>
-              <ul class="on-photo reveal relative mt-6 space-y-3.5">
-                {formats.map((format, i) => (
-                  <li class="flex gap-3 font-medium text-white" style={`--i: ${i}`}>
-                    <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
-                    <span>{format}</span>
-                  </li>
-                ))}
-              </ul>
+              <Bullets
+                items={formats}
+                class="on-photo reveal relative mt-6 space-y-3.5"
+                itemClass="font-medium text-white"
+                dotClass="bg-brand-400"
+              />
             </article>
           ))
         }
@@ -138,12 +110,12 @@ import { url } from '../lib/links';
     </div>
   </section>
 
-  <section id="exterior-impresos" class="scroll-mt-24 bg-white">
+  <section id="exterior-suplementos" class="scroll-mt-24 bg-white">
     <div class="wrapper py-16 md:py-20">
       <div class="grid gap-6 md:grid-cols-2">
         {
           formats.map(({ title, image }) => (
-            <article class="group relative overflow-hidden rounded-3xl">
+            <article class="@container group relative overflow-hidden rounded-3xl">
               <img
                 src={url(image)}
                 alt=""
@@ -151,8 +123,8 @@ import { url } from '../lib/links';
                 decoding="async"
                 class="h-80 w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div class="absolute inset-0 flex items-end bg-brand-900/30 p-8">
-                <h2 class="w-full text-4xl font-black uppercase tracking-tight text-white/95 md:text-5xl">
+              <div class="absolute inset-0 flex items-end bg-brand-900/30 p-6 sm:p-8">
+                <h2 class="w-full text-[min(3rem,9.5cqi)] font-black uppercase tracking-tight text-white/95">
                   <Outline text={title} width={1.5} anchor="start" />
                 </h2>
               </div>
@@ -225,7 +197,7 @@ import { url } from '../lib/links';
       <img
         src={url('/img/logo-firmesa.png')}
         alt="Firmesa"
-        width="760"
+        width="678"
         height="248"
         loading="lazy"
         decoding="async"
@@ -244,8 +216,11 @@ import { url } from '../lib/links';
    * luminance contrast; what a busy image takes away is edge definition,
    * where a letter's stroke meets a detail of the same brightness. A shadow
    * this small is invisible as a shadow and does only that.
+   *
+   * Global, because one of the two lifted elements is the list `Bullets`
+   * renders: a page's scoped rule does not reach inside a child component.
    */
-  .on-photo {
+  :global(.on-photo) {
     text-shadow: 0 1px 3px rgb(0 0 0 / 0.55);
   }
 </style>

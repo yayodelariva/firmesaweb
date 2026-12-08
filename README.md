@@ -8,7 +8,7 @@ Astro + Tailwind, fully static.
 **Language convention:** the code is English — identifiers, comments, commit messages, this file.
 Everything a visitor or a Firmesa staff member reads is Spanish — page copy, `alt` text,
 `aria-label`s, form field names (they label the submissions staff receive), and the page
-filenames, since those are the public URLs (`/quienes-somos/`, `/medios-masivos/`).
+filenames, since those are the public URLs (`/quienes-somos/`, `/planeacion-de-medios/`).
 
 ## Commands
 
@@ -25,16 +25,19 @@ filenames, since those are the public URLs (`/quienes-somos/`, `/medios-masivos/
 ```
 src/
 ├── components/   Header, Footer, Loops (the brand's interlocking-curve motif),
-│                 Backdrop (full-bleed photo + tint), BandHeading (crimson section rule)
+│                 Backdrop (full-bleed photo + tint), BandHeading (crimson section rule),
+│                 Outline, Wordmark, Bullets, ClosingCta, FormField,
+│                 CoverageMap, StationCard and RadioPlayer (the Radio page)
 ├── data/
 │   ├── site.ts   Who Firmesa is: contact details, nav, founding year
-│   └── content.ts  Every content list on the site, in page order
+│   ├── content.ts  Every content list on the site, in page order
+│   └── stations.ts  The station directory (stations.json), typed, with its totals
 ├── lib/links.ts  Every rule for turning data into an href: `base` prefixing, tel:, mailto:
 ├── layouts/Base.astro  HTML shell, SEO, Open Graph, JSON-LD
-├── pages/        index, quienes-somos, firmesa-digital, medios-masivos,
+├── pages/        index, quienes-somos, radio, planeacion-de-medios, firmesa-digital,
 │                 contacto, 404, robots.txt
-└── styles/global.css   Brand tokens, .wrapper, .pill, .band, .statement,
-                        .btn/.btn-brand/.btn-light/.btn-ghost, .field, .text-outline
+└── styles/global.css   Brand tokens (incl. wine, header height), .wrapper, .pill, .band, .statement,
+                        .btn/.btn-brand/.btn-light/.btn-ghost, .field, .reveal
 public/img/       Logo and the 40 photographs lifted from the presentation
 ```
 

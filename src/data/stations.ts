@@ -20,7 +20,25 @@ export interface Station {
   audio?: string;
   /** Atenuación que la nivela con las demás; la mide `scripts/measure-loudness.py`. */
   gain?: number;
+  /**
+   * Potencia de transmisión en watts, de las tarifas publicadas 2027. Una
+   * entrada por siglas: las emisoras que salen en AM y FM traen dos.
+   */
+  power: { callSign: string; watts: number }[];
+  /** Tarifa 2027 por spot, en pesos: cuatro cifras, en el orden de `spots`. */
+  rates: number[];
 }
+
+/** Las cuatro duraciones de spot de la tarifa, con las palabras que caben en cada una. */
+export const spots = [
+  { length: '10"', words: 25 },
+  { length: '20"', words: 60 },
+  { length: '30"', words: 75 },
+  { length: '40"', words: 100 },
+] as const;
+
+/** La nota al pie de la tarifa publicada. */
+export const ratesNote = 'Noticiarios y programas especiales: +30 %.';
 
 export interface City {
   city: string;
@@ -38,3 +56,16 @@ export interface State {
 }
 
 export const stations: State[] = data;
+
+/**
+ * Los conteos del directorio, calculados una vez: la página de Radio los
+ * muestra en su encabezado y el mapa los usa en su texto accesible.
+ */
+export const totals = {
+  stations: stations.reduce(
+    (n, state) => n + state.cities.reduce((m, city) => m + city.stations.length, 0),
+    0,
+  ),
+  cities: stations.reduce((n, state) => n + state.cities.length, 0),
+  states: stations.length,
+};

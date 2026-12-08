@@ -1,0 +1,25 @@
+---
+/**
+ * One labelled control of the contact form. The slot is the control itself
+ * (`<input>`, `<select>`, `<textarea>`), which carries `id={id}` and the
+ * `.field` class; this component supplies the label and the asterisk.
+ *
+ * The asterisk is decoration: `required` on the control is what browsers and
+ * assistive technology act on, so it is hidden from the latter.
+ */
+interface Props {
+  /** The control's `id`, which the label points at. */
+  id: string;
+  label: string;
+  required?: boolean;
+}
+
+const { id, label, required = false } = Astro.props;
+---
+
+<div>
+  <label for={id} class="field-label">
+    {label}{required && <Fragment>{' '}<span class="text-brand-500" aria-hidden="true">*</span></Fragment>}
+  </label>
+  <slot />
+</div>

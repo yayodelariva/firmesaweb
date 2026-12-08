@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Backdrop from '../components/Backdrop.astro';
+import FormField from '../components/FormField.astro';
 import { site } from '../data/site';
 import { interests } from '../data/content';
 import { telHref, mailtoHref } from '../lib/links';
@@ -13,7 +14,7 @@ const primaryEmail = site.emails[0] ?? '';
 <Base
   title="Contacto"
   path="/contacto/"
-  description="Las marcas que crecen no improvisan. Agenda una llamada estratégica con Firmesa: teléfonos, correo y formulario. Polanco, CDMX."
+  description="Las marcas que crecen no improvisan. Agenda una llamada estratégica con Firmesa: teléfonos, correo y formulario. Ciudad de México."
 >
   <section class="relative overflow-hidden">
     <div class="band absolute inset-0"></div>
@@ -29,8 +30,8 @@ const primaryEmail = site.emails[0] ?? '';
   </section>
 
   <section class="bg-white">
-    <div class="wrapper grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_1.15fr]">
-      <div class="self-start rounded-3xl border border-ink-200 bg-field/50 p-8 md:p-10">
+    <div class="wrapper grid grid-cols-1 gap-14 py-16 md:py-24 lg:grid-cols-[1fr_1.15fr]">
+      <div class="self-start rounded-3xl border border-ink-200 bg-field/50 p-6 sm:p-8 md:p-10">
         <h2 class="text-2xl font-extrabold text-ink-900">Atención directa</h2>
 
         <dl class="mt-8 space-y-9">
@@ -41,7 +42,7 @@ const primaryEmail = site.emails[0] ?? '';
                 site.phones.map((phone) => (
                   <a
                     href={telHref(phone)}
-                    class="block text-xl font-bold text-ink-900 transition-colors hover:text-brand-500"
+                    class="block text-lg sm:text-xl font-bold text-ink-900 transition-colors hover:text-brand-500"
                   >
                     {phone}
                   </a>
@@ -59,7 +60,7 @@ const primaryEmail = site.emails[0] ?? '';
                 site.emails.map((email) => (
                   <a
                     href={mailtoHref(email)}
-                    class="block break-words text-xl font-bold text-ink-900 transition-colors hover:text-brand-500"
+                    class="block break-words text-lg sm:text-xl font-bold text-ink-900 transition-colors hover:text-brand-500"
                   >
                     {email}
                   </a>
@@ -67,15 +68,10 @@ const primaryEmail = site.emails[0] ?? '';
               }
             </dd>
           </div>
-
-          <div>
-            <dt class="text-xs font-bold uppercase tracking-[0.2em] text-ink-400">Ubicación</dt>
-            <dd class="mt-3 text-xl font-bold text-ink-900">{site.location}</dd>
-          </div>
         </dl>
       </div>
 
-      <div class="rounded-3xl border border-ink-200 bg-field/50 p-8 md:p-10">
+      <div class="rounded-3xl border border-ink-200 bg-field/50 p-6 sm:p-8 md:p-10">
         <h2 class="text-2xl font-extrabold text-ink-900">Cuéntanos de tu proyecto</h2>
 
         <form
@@ -84,82 +80,32 @@ const primaryEmail = site.emails[0] ?? '';
           method="post"
           action={site.formEndpoint || undefined}
         >
-          <div>
-            <label for="nombre" class="field-label">
-              Nombre <span class="text-brand-500" aria-hidden="true">*</span>
-            </label>
-            <input
-              id="nombre"
-              name="nombre"
-              type="text"
-              required
-              autocomplete="name"
-              class="field"
-            />
-          </div>
+          <FormField id="nombre" label="Nombre" required>
+            <input id="nombre" name="nombre" type="text" required autocomplete="name" class="field" />
+          </FormField>
 
           <div class="grid gap-6 sm:grid-cols-2">
-            <div>
-              <label for="empresa" class="field-label">
-                Empresa
-              </label>
-              <input
-                id="empresa"
-                name="empresa"
-                type="text"
-                autocomplete="organization"
-                class="field"
-              />
-            </div>
-            <div>
-              <label for="telefono" class="field-label">
-                Teléfono
-              </label>
-              <input
-                id="telefono"
-                name="telefono"
-                type="tel"
-                autocomplete="tel"
-                class="field"
-              />
-            </div>
+            <FormField id="empresa" label="Empresa">
+              <input id="empresa" name="empresa" type="text" autocomplete="organization" class="field" />
+            </FormField>
+            <FormField id="telefono" label="Teléfono">
+              <input id="telefono" name="telefono" type="tel" autocomplete="tel" class="field" />
+            </FormField>
           </div>
 
-          <div>
-            <label for="correo" class="field-label">
-              Correo electrónico <span class="text-brand-500" aria-hidden="true">*</span>
-            </label>
-            <input
-              id="correo"
-              name="correo"
-              type="email"
-              required
-              autocomplete="email"
-              class="field"
-            />
-          </div>
+          <FormField id="correo" label="Correo electrónico" required>
+            <input id="correo" name="correo" type="email" required autocomplete="email" class="field" />
+          </FormField>
 
-          <div>
-            <label for="interes" class="field-label">
-              Me interesa
-            </label>
+          <FormField id="interes" label="Me interesa">
             <select id="interes" name="interes" class="field">
               {interests.map((interest) => <option>{interest}</option>)}
             </select>
-          </div>
+          </FormField>
 
-          <div>
-            <label for="mensaje" class="field-label">
-              Mensaje <span class="text-brand-500" aria-hidden="true">*</span>
-            </label>
-            <textarea
-              id="mensaje"
-              name="mensaje"
-              rows="5"
-              required
-              class="field"
-            ></textarea>
-          </div>
+          <FormField id="mensaje" label="Mensaje" required>
+            <textarea id="mensaje" name="mensaje" rows="5" required class="field"></textarea>
+          </FormField>
 
           <button type="submit" class="btn btn-brand w-full">
             Agenda una llamada estratégica

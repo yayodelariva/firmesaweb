@@ -1,0 +1,34 @@
+---
+import Backdrop from './Backdrop.astro';
+import { url } from '../lib/links';
+
+/**
+ * A page's closing call: one statement line over a tinted photograph, and
+ * the button that takes the visitor to Contacto. The slot is the statement;
+ * a `<br />` in it sets the break.
+ */
+interface Props {
+  /** Site-relative path of the photograph. */
+  image: string;
+  /** Classes for the photograph: its opacity. */
+  imageClass: string;
+  /** Classes for the tint over it. */
+  overlayClass: string;
+  /** Classes for the section: its background colour. */
+  class?: string;
+  /** The button's words. */
+  cta: string;
+  href?: string;
+}
+
+const { image, imageClass, overlayClass, class: className = 'bg-brand-900', cta, href = '/contacto/' } = Astro.props;
+---
+
+<section class:list={['relative overflow-hidden', className]}>
+  <Backdrop image={image} imageClass={imageClass} overlayClass={overlayClass} />
+
+  <div class="wrapper relative py-20 text-center md:py-28">
+    <p class="statement text-lg text-white md:text-3xl"><slot /></p>
+    <a href={url(href)} class="btn btn-light mt-10">{cta}</a>
+  </div>
+</section>

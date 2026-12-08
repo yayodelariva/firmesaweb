@@ -4,6 +4,7 @@ import Backdrop from '../components/Backdrop.astro';
 import BandHeading from '../components/BandHeading.astro';
 import Wordmark from '../components/Wordmark.astro';
 import Loops from '../components/Loops.astro';
+import ClosingCta from '../components/ClosingCta.astro';
 import { site, decades } from '../data/site';
 import { worlds, clients, rotating } from '../data/content';
 import { url } from '../lib/links';
@@ -48,7 +49,7 @@ import { url } from '../lib/links';
 
       <div class="mt-10 flex flex-wrap justify-center gap-4">
         <a href={url('/contacto/')} class="btn btn-brand">Hablemos de tu proyecto</a>
-        <a href={url('/medios-masivos/')} class="btn btn-ghost">Conoce lo que hacemos</a>
+        <a href={url('/planeacion-de-medios/')} class="btn btn-ghost">Conoce lo que hacemos</a>
       </div>
     </div>
   </section>
@@ -114,11 +115,22 @@ import { url } from '../lib/links';
       <p class="mx-auto mt-8 max-w-2xl text-xl text-ink-800">
         Diferentes industrias, un mismo objetivo: conectar con las personas.
       </p>
-      <ul class="mt-10 flex flex-wrap justify-center gap-3">
+      <ul class="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-3">
         {
-          clients.map((client) => (
-            <li class="rounded-full border border-ink-300 bg-white px-6 py-3 text-sm font-bold text-ink-800">
-              {client}
+          clients.map(({ name, logo, dark }) => (
+            <li
+              class:list={[
+                'flex h-28 w-[calc(50%-0.375rem)] items-center justify-center rounded-2xl border px-6 sm:w-56',
+                dark ? 'border-ink-900 bg-ink-900' : 'border-ink-200 bg-white',
+              ]}
+            >
+              <img
+                src={url(logo)}
+                alt={name}
+                loading="lazy"
+                decoding="async"
+                class="max-h-14 w-auto max-w-full object-contain"
+              />
             </li>
           ))
         }
@@ -130,16 +142,14 @@ import { url } from '../lib/links';
     <BandHeading as="p" loops={false}>Nuestro trabajo es que esa decisión funcione</BandHeading>
   </section>
 
-  <section class="relative overflow-hidden bg-brand-900">
-    <Backdrop image="/img/cierre-tablet.jpg" imageClass="opacity-35" overlayClass="bg-brand-900/60" />
-
-    <div class="wrapper relative py-20 text-center md:py-28">
-      <p class="statement text-lg text-white md:text-3xl">
-        Cuando la estrategia es correcta<br />la ejecución es contundente
-      </p>
-      <a href={url('/contacto/')} class="btn btn-light mt-10">Agenda una llamada estratégica</a>
-    </div>
-  </section>
+  <ClosingCta
+    image="/img/cierre-tablet.jpg"
+    imageClass="opacity-35"
+    overlayClass="bg-brand-900/60"
+    cta="Agenda una llamada estratégica"
+  >
+    Cuando la estrategia es correcta<br />la ejecución es contundente
+  </ClosingCta>
 </Base>
 
 <style>

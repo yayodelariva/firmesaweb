@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# client source material (originals; the site uses cropped copies in public/)
+/FOTOS PÁGINA WEB/
+/elementos pagina web firmesa/

@@ -17,8 +17,8 @@ export const worlds = [
     text: 'Creatividad, contenido y distribución para posicionar y convertir.',
   },
   {
-    label: 'Medios Masivos',
-    href: '/medios-masivos/',
+    label: 'Planeación de Medios',
+    href: '/planeacion-de-medios/',
     image: '/img/card-medios-masivos.jpg',
     text: 'Alcance real a gran escala, con estrategia y control.',
   },
@@ -37,6 +37,23 @@ export const learnings = [
   'El valor del mensaje, el poder del timing y la importancia de estar en el lugar correcto.',
   'El radio no solo fue nuestro origen.',
   'Fue la escuela que definió nuestro estándar.',
+] as const;
+
+/**
+ * Las dos mitades de una misma foto, el radio de bulbos y la bocina con la
+ * señal de Firmesa: la evolución de la casa, de lado a lado.
+ */
+export const eras = [
+  {
+    image: '/img/radio-antiguo.jpg',
+    label: 'El origen',
+    alt: 'Radio antiguo de madera con su carátula de sintonía.',
+  },
+  {
+    image: '/img/radio-digital.jpg',
+    label: 'Hoy',
+    alt: 'Bocina digital moderna reproduciendo la señal de Firmesa.',
+  },
 ] as const;
 
 /** What defines the house. */
@@ -88,11 +105,11 @@ export const digitalBestSellers = [
   },
 ] as const;
 
-/* ── Medios Masivos ─────────────────────────────────────────────────────── */
+/* ── Planeación de Medios ───────────────────────────────────────────────── */
 
 export const formats = [
   { title: 'Exterior', image: '/img/exterior-billboard.jpg' },
-  { title: 'Impresos', image: '/img/impresos.jpg' },
+  { title: 'Suplementos', image: '/img/suplementos.jpg' },
 ] as const;
 
 export const massBestSellers = [
@@ -138,7 +155,7 @@ export const services = [
 /** "Me interesa" options. These reach Firmesa's inbox verbatim. */
 export const interests = [
   'Estrategia y planeación',
-  'Medios masivos',
+  'Planeación de medios',
   'Firmesa Digital',
   'Producción audiovisual',
   'Podcast',
@@ -148,27 +165,13 @@ export const interests = [
 
 /* ── Credenciales 2026 ──────────────────────────────────────────────────── */
 
-/**
- * "Nuestros medios": lo que Firmesa opera, en el orden de la presentación.
- * `section` ancla cada medio a la sección de la misma página que lo desarrolla;
- * varios medios comparten sección.
- */
-export const media = [
-  { title: 'Radio', section: '#radio' },
-  { title: 'Aerolíneas', section: '#medios-en-movimiento' },
-  { title: 'Autobuses', section: '#medios-en-movimiento' },
-  { title: 'Suplementos', section: '#exterior-impresos' },
-  { title: 'Digital radio', section: '#radio' },
-  { title: 'Impresos', section: '#exterior-impresos' },
-] as const;
-
 /** Radio: el dato de cobertura y el proceso con que se compra. */
 export const radio = {
   text: 'Un medio que ha sido parte de nuestra historia y que sigue siendo parte del presente.',
   figure: '+30',
   figureLabel: 'Emisoras a nivel nacional',
   /** La tarifa publicada, servida desde `public/docs/`. */
-  rateCard: '/docs/firmesa-tarifas-radio-2025.pdf',
+  rateCard: '/docs/firmesa-tarifas-radio-2027.pdf',
   steps: ['Planeación', 'Negociación', 'Compra', 'Ejecución', 'Seguimiento'],
 } as const;
 
@@ -214,27 +217,33 @@ export const studioSpaces = [
 ] as const;
 
 export const studioImages = [
-  { image: '/img/espacio-foro.jpg', text: 'Foro audiovisual con iluminación y set armado.' },
+  { image: '/img/espacio-foro.jpg', text: 'Set con vestuario, sillón y luz cálida.' },
   { image: '/img/espacio-audio.jpg', text: 'Cabina de audio para locución y podcast.' },
   { image: '/img/espacio-sets.jpg', text: 'Sets adaptables para grabación musical y multicámara.' },
+  {
+    image: '/img/espacio-foro-audiovisual.jpg',
+    text: 'Foro audiovisual con iluminación y set armado.',
+  },
 ] as const;
 
 /**
- * Marcas que han confiado en Firmesa, tal como las nombra la presentación de
- * credenciales 2026. Son nombres, no logotipos: usar las marcas registradas de
- * terceros en el sitio público requiere su autorización.
+ * Marcas que han confiado en Firmesa, en el orden de la presentación de
+ * credenciales 2026. La casa autorizó mostrar sus logotipos (comentarios de
+ * diciembre de 2026) y pidió retirar únicamente el de Afore XXI Banorte.
+ * Los archivos salen del sitio oficial de cada marca o de Wikimedia Commons.
+ * `dark` pide fondo oscuro: Barcel tiene la palabra en blanco, y el toro de
+ * Sonora Grill también lo es.
  */
-export const clients = [
-  'Koltin',
-  'Afore XXI Banorte',
-  'Comex',
-  'SC Johnson',
-  'Hoteles Emporio',
-  'Barcel',
-  'Martí',
-  'Steren',
-  'Fonacot',
-  'IMSS',
-  'Corazón Films',
-  'Sonora Grill',
-] as const;
+export const clients: { name: string; logo: string; dark?: boolean }[] = [
+  { name: 'Koltin', logo: '/img/clientes/koltin.png' },
+  { name: 'Comex', logo: '/img/clientes/comex.svg' },
+  { name: 'SC Johnson', logo: '/img/clientes/sc-johnson.svg' },
+  { name: 'Hoteles Emporio', logo: '/img/clientes/hoteles-emporio.svg' },
+  { name: 'Barcel', logo: '/img/clientes/barcel.png', dark: true },
+  { name: 'Martí', logo: '/img/clientes/marti.svg' },
+  { name: 'Steren', logo: '/img/clientes/steren.png' },
+  { name: 'Fonacot', logo: '/img/clientes/fonacot.svg' },
+  { name: 'IMSS', logo: '/img/clientes/imss.svg' },
+  { name: 'Corazón Films', logo: '/img/clientes/corazon-films.png' },
+  { name: 'Sonora Grill', logo: '/img/clientes/sonora-grill.svg', dark: true },
+];

@@ -75,10 +75,9 @@ const canonical = absolute(path);
         foundingDate: '1972-07-19',
         description: site.description,
         areaServed: 'MX',
+        // La ciudad, no la calle: la casa pidió no publicar su dirección física.
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Av. Ejército Nacional 552',
-          addressLocality: 'Polanco',
           addressRegion: 'Ciudad de México',
           addressCountry: 'MX',
         },

@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Backdrop from '../components/Backdrop.astro';
 import Loops from '../components/Loops.astro';
+import Bullets from '../components/Bullets.astro';
 import { years, decades } from '../data/site';
-import { traits, historyPoints, learnings } from '../data/content';
+import { traits, historyPoints, learnings, eras } from '../data/content';
 import { url } from '../lib/links';
 ---
 
@@ -52,28 +53,10 @@ import { url } from '../lib/links';
           Durante más de {decades()} años hemos trabajado con marcas que necesitan algo más que
           visibilidad:
         </p>
-        <ul class="mt-5 space-y-3">
-          {
-            historyPoints.map((point) => (
-              <li class="flex gap-3 text-ink-600">
-                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
-                <span>{point}</span>
-              </li>
-            ))
-          }
-        </ul>
+        <Bullets items={historyPoints} class="mt-5 space-y-3" />
 
         <p class="mt-8 text-lg font-bold text-ink-900">Ahí aprendimos lo esencial:</p>
-        <ul class="mt-5 space-y-3">
-          {
-            learnings.map((point) => (
-              <li class="flex gap-3 text-ink-600">
-                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
-                <span>{point}</span>
-              </li>
-            ))
-          }
-        </ul>
+        <Bullets items={learnings} class="mt-5 space-y-3" />
       </div>
     </div>
   </section>
@@ -85,7 +68,26 @@ import { url } from '../lib/links';
       overlayClass="bg-gradient-to-l from-ink-900 via-ink-900/70 to-ink-900/40"
     />
 
-    <div class="wrapper relative py-20 md:py-28">
+    <div class="wrapper relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-2">
+      <div class="grid grid-cols-2 gap-3">
+        {
+          eras.map(({ image, label, alt }) => (
+            <figure>
+              <img
+                src={url(image)}
+                alt={alt}
+                width="440"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[11/20] h-auto w-full rounded-3xl object-cover"
+              />
+              <figcaption class="pill mx-auto mt-4 flex w-fit text-white/80 max-sm:px-3 max-sm:tracking-[0.12em]">{label}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
       <div class="ml-auto max-w-xl rounded-3xl border border-white/25 bg-ink-900/70 p-8 backdrop-blur-sm md:p-10">
         <p class="pill text-white/80">Evolución</p>
 

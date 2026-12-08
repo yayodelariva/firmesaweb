@@ -22,7 +22,6 @@ export const site = {
   emails: ['nacho@firmesa.com.mx'] as readonly string[],
   /** Pendiente: la presentación deja el campo de WhatsApp en blanco. */
   whatsapp: '',
-  location: 'Av. Ejército Nacional 552, Polanco, CDMX',
   /**
    * Pendiente: @firmesaoficial, que publicaba el sitio anterior, no es de la
    * casa. En cuanto haya perfiles propios vuelven aquí y al `sameAs` del
@@ -42,8 +41,8 @@ export const decades = () => Math.floor(years() / 10) * 10;
 export const nav = [
   { href: '/', label: 'Inicio' },
   { href: '/quienes-somos/', label: '¿Quiénes somos?' },
+  { href: '/radio/', label: 'Radio' },
+  { href: '/planeacion-de-medios/', label: 'Planeación de Medios' },
   { href: '/firmesa-digital/', label: 'Firmesa Digital' },
-  { href: '/medios-masivos/', label: 'Medios Masivos' },
-  { href: '/estaciones/', label: 'Estaciones' },
   { href: '/contacto/', label: 'Contacto' },
 ] as const;

@@ -1,0 +1,207 @@
+---
+import { spots, ratesNote, type Station } from '../data/stations';
+import { normalize } from '../lib/text';
+
+/**
+ * Una ficha del directorio de emisoras: frecuencia, programación, potencia y
+ * cobertura, cómo escucharla y su tarifa 2027.
+ *
+ * El botón de escuchar sólo lleva datos (`data-reproducir` y compañía); quien
+ * lo hace sonar es `RadioPlayer`, que debe estar en la misma página.
+ */
+interface Props {
+  station: Station;
+  city: string;
+  state: string;
+  /** Ancla de la ciudad: la lleva sólo la primera ficha de cada ciudad, adonde salta el mapa. */
+  id?: string;
+}
+
+const { station, city, state, id } = Astro.props;
+
+/** `105.5 FM` → `FM`; la etiqueta corta que lleva cada tarjeta. */
+const band = (frequency: string) => {
+  const am = /\bAM\b/.test(frequency);
+  const fm = /\bFM\b/.test(frequency);
+  return am && fm ? 'AM · FM' : am ? 'AM' : 'FM';
+};
+
+const number = new Intl.NumberFormat('es-MX');
+const money = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+
+/**
+ * `25,000 W`, o una cifra por banda cuando la emisora sale en AM y en FM. Las
+ * siglas dicen la banda: XE… es AM y XH… es FM.
+ */
+const power = ({ power }: Station) =>
+  power.length === 1
+    ? `${number.format(power[0].watts)} W`
+    : power
+        .map(({ callSign, watts }) => `${number.format(watts)} W ${callSign.startsWith('XE') ? 'AM' : 'FM'}`)
+        .join(' · ');
+
+const search = normalize(
+  [station.name, station.callSign, station.frequency, station.programming, city, state].join(' '),
+);
+
+/** Escuchar, sitio oficial: las acciones de texto de la ficha comparten forma. */
+const action =
+  'inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-500 transition-colors hover:bg-brand-50 hover:text-brand-700';
+const term = 'text-[0.625rem] font-bold uppercase tracking-[0.16em] text-ink-400';
+---
+
+<li
+  id={id}
+  data-station
+  data-search={search}
+  class="flex h-full scroll-mt-40 flex-col rounded-3xl border border-brand-500/15 bg-white p-6 transition-colors hover:border-brand-500/40"
+>
+  <p class="text-xs font-bold uppercase tracking-[0.16em] text-ink-400">{city}</p>
+
+  <div class="mt-3 flex items-start justify-between gap-4">
+    <h3 class="text-lg font-extrabold leading-tight text-ink-900">{station.name}</h3>
+    <span class="shrink-0 rounded-full bg-brand-50 px-3 py-1 text-[0.625rem] font-bold uppercase tracking-[0.16em] text-brand-700">
+      {band(station.frequency)}
+    </span>
+  </div>
+
+  <p class="mt-3 text-2xl font-black text-brand-500">{station.frequency}</p>
+  <p class="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-ink-400">{station.callSign}</p>
+  <p class="mt-4 flex-1 leading-relaxed text-ink-600">{station.programming}</p>
+
+  <dl class="mt-5 grid grid-cols-2 gap-4 border-t border-brand-500/10 pt-4">
+    <div>
+      <dt class={term}>Potencia</dt>
+      <dd class="mt-1 text-sm font-bold text-ink-900">{power(station)}</dd>
+    </div>
+    <div>
+      <dt class={term}>Cobertura</dt>
+      <dd class="mt-1 text-sm font-bold text-ink-900">{city}, {state}</dd>
+    </div>
+  </dl>
+
+  <div class="-ml-3 mt-3 flex flex-wrap items-center gap-x-1">
+    {
+      station.audio ? (
+        <Fragment>
+          <button
+            type="button"
+            data-reproducir
+            data-audio={station.audio}
+            data-sitio={station.stream}
+            data-nombre={station.name}
+            data-ciudad={city}
+            data-ganancia={station.gain ?? 1}
+            class:list={[action, 'cursor-pointer']}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path class="icono-reproducir" d="M8 5v14l11-7z" />
+              <rect class="icono-detener" x="6" y="6" width="12" height="12" rx="1.5" />
+            </svg>
+            <span data-etiqueta>Escuchar en vivo</span>
+            <span class="sr-only">— {station.name}, {city}</span>
+          </button>
+          <noscript>
+            <a href={station.stream} target="_blank" rel="noopener noreferrer" class={action}>
+              Escuchar en el sitio de la estación
+            </a>
+          </noscript>
+        </Fragment>
+      ) : (
+        !station.stream && (
+          <p class="px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-400">
+            Sólo al aire
+            <span class="sr-only">— {station.name} no transmite por internet.</span>
+          </p>
+        )
+      )
+    }
+
+    {
+      station.stream && (
+        <a href={station.stream} target="_blank" rel="noopener noreferrer" class={action}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+            <path d="M19 19H5V5h5V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5h-2v5z" />
+          </svg>
+          {station.audio ? 'Sitio oficial' : 'Escuchar en su sitio oficial'}
+          <span class="sr-only">— {station.name}, {city}; se abre en otra pestaña</span>
+        </a>
+      )
+    }
+  </div>
+
+  <details class="tarifas mt-4">
+    <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-brand-700">
+      Ver tarifas 2027
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M7 10l5 5 5-5z" />
+      </svg>
+      <span class="sr-only">— {station.name}, {city}</span>
+    </summary>
+
+    <table class="mt-4 w-full text-sm">
+      <caption class="sr-only">Tarifas 2027 de {station.name}, {city}, por spot</caption>
+      <thead>
+        <tr class:list={[term, 'text-left']}>
+          <th scope="col" class="pb-2 font-bold">Spot</th>
+          <th scope="col" class="pb-2 font-bold">Palabras</th>
+          <th scope="col" class="pb-2 text-right font-bold">Tarifa</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          spots.map(({ length, words }, i) => (
+            <tr class="border-t border-brand-500/10">
+              <th scope="row" class="py-2 text-left font-bold text-ink-900">
+                {length}
+              </th>
+              <td class="py-2 text-ink-600">{words}</td>
+              <td class="py-2 text-right font-bold tabular-nums text-ink-900">
+                {money.format(station.rates[i])}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="mt-3 text-xs leading-relaxed text-ink-400">Pesos mexicanos, por spot. {ratesNote}</p>
+  </details>
+</li>
+
+<style>
+  /* Llegar desde el mapa deja la ficha señalada: el salto por sí solo no
+     dice cuál de las tres tarjetas del renglón era la que se pidió. */
+  [data-station]:target {
+    border-color: var(--color-brand-500);
+    box-shadow: 0 0 0 3px rgb(149 25 54 / 0.12);
+  }
+
+  /* La tarifa se abre dentro de la ficha. `list-none` quita el triángulo del
+     resumen en casi todos los motores; Safari pinta el suyo aparte. La
+     flecha del botón se voltea mientras la tabla está abierta. */
+  .tarifas > summary::-webkit-details-marker {
+    display: none;
+  }
+  .tarifas[open] > summary svg {
+    transform: rotate(180deg);
+  }
+
+  /* El icono sigue al estado del botón, que pone `RadioPlayer`: triángulo
+     en reposo, cuadro cuando la señal ya está sonando. */
+  .icono-detener {
+    display: none;
+  }
+  [data-estado='sonando'] .icono-reproducir {
+    display: none;
+  }
+  [data-estado='sonando'] .icono-detener {
+    display: inline;
+  }
+  [data-estado='cargando'] {
+    opacity: 0.6;
+  }
+  [data-estado='error'] {
+    color: var(--color-ink-400);
+  }
+</style>
