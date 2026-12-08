@@ -257,6 +257,31 @@ Form. Field names stay in Spanish: they label the submissions Firmesa staff read
 El mismo filete de la cabecera, arriba y abajo, para cerrar la página con la marca.
 
 
+## `src/pages/aviso-de-privacidad.astro`
+
+**Sections, in order:** Hero · Aviso
+
+Borrador del aviso de privacidad integral, escrito para cuando el sitio viva en firmesa.mx y
+no en GitHub Pages: nombra a los proveedores (correo, alojamiento) por su función, no por su
+marca, para que el aviso no cambie si la casa cambia de proveedor. El único `<mark>` amarillo
+es el domicilio, que sólo Firmesa puede dar. El plazo de conservación (un año) y quién atiende
+las solicitudes ARCO (el buzón de contacto, con el asunto «Datos personales») son valores
+propuestos que la casa confirma o cambia. La fecha sale de `updated` en el frontmatter y se
+escribe al publicar; mientras esté vacía, la página dice «borrador». Mientras `draft` sea
+verdadero la página lleva `noindex`. El texto final lo revisa el abogado de la casa.
+
+Las secciones 4 y 8 describen el sitio tal como está: el formulario abre el correo del
+visitante y no guarda nada, no hay cookies ni analítica, las tipografías vienen de Google
+Fonts y el reproductor guarda el volumen en el navegador. Si cualquiera de esas cosas cambia
+(un servicio de formularios, analítica, tipografías propias), el aviso cambia con ella.
+
+### Aviso — `<div class="wrapper max-w-3xl py-16 md:py-24">`
+
+Una columna de lectura, sin la caja de las demás páginas: es un texto para leerse de corrido.
+Las clases de títulos, párrafos y listas viven en constantes del frontmatter para que las
+diez secciones no repitan la misma cadena.
+
+
 ## `src/components/StationCard.astro`
 
 Una ficha del directorio de Radio. Salió de la página para que ésta sólo arme el directorio

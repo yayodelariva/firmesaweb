@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { url, mailtoHref } from '../lib/links';
+
+/**
+ * Borrador del aviso de privacidad integral (LFPDPPP, 2025), redactado para
+ * el sitio ya en firmesa.mx, fuera de GitHub Pages. El único `<mark>` es el
+ * domicilio, que sólo Firmesa puede dar; plazo de conservación y quién atiende
+ * las solicitudes llevan un valor propuesto que la casa confirma. El texto
+ * final lo revisa su abogado. Mientras sea borrador, la página no se indexa.
+ */
+const draft = true;
+const pending = 'rounded bg-amber-100 px-1 text-amber-900';
+/** Fecha en que entra en vigor; se escribe al publicar. */
+const updated = '';
+const inbox = site.emails[0] ?? '';
+
+const h2 = 'mt-14 text-xl font-extrabold text-ink-900 md:text-2xl';
+const p = 'mt-4 leading-relaxed text-ink-600';
+const ul = 'mt-4 list-disc space-y-2 pl-6 leading-relaxed text-ink-600';
+---
+
+<Base
+  title="Aviso de privacidad"
+  path="/aviso-de-privacidad/"
+  description="Cómo Firmesa trata los datos personales que recibe a través de firmesa.mx."
+  noindex={draft}
+>
+  <section class="relative overflow-hidden">
+    <div class="band absolute inset-0"></div>
+    <div class="wrapper relative py-16 text-center md:py-20">
+      <p class="pill mx-auto text-white/80">Legal</p>
+      <h1 class="statement mx-auto mt-8 max-w-4xl text-xl text-white md:text-4xl">Aviso de privacidad</h1>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="wrapper max-w-3xl py-16 md:py-24">
+      <p class="text-sm text-ink-400">
+        Última actualización: {updated || 'borrador'}
+      </p>
+
+      <h2 class={h2}>1. Responsable de sus datos personales</h2>
+      <p class={p}>
+        {site.legalName} («{site.name}»), con domicilio en
+        <mark class={pending}>[calle, número, colonia, alcaldía o municipio, código postal, Ciudad de México]</mark>,
+        es responsable del tratamiento de los datos personales que usted nos proporcione, conforme a la Ley
+        Federal de Protección de Datos Personales en Posesión de los Particulares.
+      </p>
+
+      <h2 class={h2}>2. Datos personales que recabamos</h2>
+      <p class={p}>
+        A través del formulario de contacto de este sitio, o cuando nos escribe o llama directamente, podemos
+        recabar:
+      </p>
+      <ul class={ul}>
+        <li>Nombre.</li>
+        <li>Correo electrónico.</li>
+        <li>Teléfono, si decide proporcionarlo.</li>
+        <li>Empresa, si decide proporcionarla.</li>
+        <li>El servicio que le interesa y el contenido de su mensaje.</li>
+      </ul>
+      <p class={p}>
+        No recabamos datos personales sensibles. Le pedimos no incluirlos en su mensaje.
+      </p>
+
+      <h2 class={h2}>3. Finalidades del tratamiento</h2>
+      <p class={p}>Usamos sus datos personales únicamente para:</p>
+      <ul class={ul}>
+        <li>Responder a su solicitud o consulta.</li>
+        <li>Contactarle para dar seguimiento a la conversación, a la propuesta o a la cotización que nos pida.</li>
+      </ul>
+      <p class={p}>
+        Estas finalidades son necesarias para atender lo que usted nos solicita. No usamos sus datos con fines
+        de mercadotecnia, publicidad ni prospección comercial distinta de su solicitud.
+      </p>
+
+      <h2 class={h2}>4. Cómo recibimos sus datos</h2>
+      <p class={p}>
+        Al enviar el formulario de contacto, su propio programa de correo electrónico abre un mensaje dirigido
+        a <a href={mailtoHref(inbox)} class="font-semibold text-brand-600 underline">{inbox}</a> con la
+        información que capturó. Usted decide si lo envía. Este sitio no guarda ni almacena la información del
+        formulario: sólo recibimos lo que usted nos manda por correo.
+      </p>
+
+      <h2 class={h2}>5. Con quién compartimos sus datos</h2>
+      <p class={p}>
+        No vendemos ni transferimos sus datos personales a terceros, salvo en los casos que la ley permite sin
+        su consentimiento, como el requerimiento de una autoridad competente.
+      </p>
+      <p class={p}>
+        Para operar el sitio y nuestro correo electrónico nos apoyamos en proveedores de servicios
+        tecnológicos, como nuestro proveedor de correo y el de alojamiento del sitio. Tratan sus datos
+        sólo por cuenta de {site.name}, siguiendo nuestras instrucciones, y no pueden usarlos para fines
+        propios. Sus servidores pueden encontrarse fuera de México.
+      </p>
+
+      <h2 class={h2}>6. Conservación</h2>
+      <p class={p}>
+        Conservamos sus datos durante el tiempo necesario para atender su solicitud y, después, por
+        un año, salvo que exista una relación comercial o una
+        obligación legal que nos pida conservarlos más tiempo. Al terminar ese plazo, los eliminamos.
+      </p>
+
+      <h2 class={h2}>7. Sus derechos ARCO y la revocación del consentimiento</h2>
+      <p class={p}>
+        Usted puede acceder a sus datos personales, rectificarlos, cancelarlos u oponerse a su tratamiento
+        (derechos ARCO), así como revocar el consentimiento que nos haya otorgado o limitar el uso de sus
+        datos. Para hacerlo, envíe una solicitud a
+        <a href={mailtoHref(inbox)} class="font-semibold text-brand-600 underline">{inbox}</a>
+        con el asunto «Datos personales», que incluya:
+      </p>
+      <ul class={ul}>
+        <li>Su nombre y un medio para comunicarle la respuesta.</li>
+        <li>Una copia de su identificación oficial o, en su caso, la de su representante legal y el documento que acredite la representación.</li>
+        <li>La descripción clara de los datos y del derecho que desea ejercer.</li>
+        <li>Cualquier documento que facilite localizar sus datos.</li>
+      </ul>
+      <p class={p}>
+        Le responderemos en un plazo máximo de 20 días hábiles contados desde que recibamos su solicitud y, si
+        resulta procedente, la haremos efectiva dentro de los 15 días hábiles siguientes a nuestra respuesta.
+        Estas solicitudes las atiende el equipo de {site.name} a cargo de ese correo.
+      </p>
+
+      <h2 class={h2}>8. Cookies y tecnologías de rastreo</h2>
+      <p class={p}>
+        Este sitio no utiliza cookies, herramientas de analítica ni tecnologías de rastreo.
+      </p>
+      <ul class={ul}>
+        <li>
+          El reproductor de radio guarda en su navegador el nivel de volumen que elija, para recordarlo en su
+          próxima visita. Ese dato no sale de su dispositivo y puede borrarlo desde la configuración de su
+          navegador.
+        </li>
+        <li>
+          Las tipografías del sitio se cargan desde Google Fonts, por lo que Google recibe la dirección IP de
+          su dispositivo al visitar el sitio.
+        </li>
+        <li>
+          Al reproducir una estación en la página de <a href={url('/radio/')} class="font-semibold text-brand-600 underline">Radio</a>,
+          su navegador se conecta al servicio de transmisión de esa emisora, que se rige por su propio aviso
+          de privacidad.
+        </li>
+        <li>Los enlaces a sitios de terceros, como los de cada emisora, se rigen por los avisos de esos sitios.</li>
+      </ul>
+
+      <h2 class={h2}>9. Cambios a este aviso</h2>
+      <p class={p}>
+        Cualquier cambio a este aviso de privacidad se publicará en esta misma página, con su fecha de
+        actualización.
+      </p>
+
+      <h2 class={h2}>10. Autoridad</h2>
+      <p class={p}>
+        Si considera que su derecho a la protección de sus datos personales ha sido vulnerado, puede acudir
+        ante la autoridad competente en materia de protección de datos personales.
+      </p>
+    </div>
+  </section>
+</Base>

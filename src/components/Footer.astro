@@ -42,7 +42,8 @@ const year = new Date().getFullYear();
 
   <div class="band">
     <p class="wrapper py-5 text-xs text-white/80">
-      © {year} {site.legalName} · Todos los derechos reservados.
+      © {year} {site.legalName} · Todos los derechos reservados
+      · <a href={url('/aviso-de-privacidad/')} class="underline hover:text-white">Aviso de privacidad</a>
     </p>
   </div>
 </footer>

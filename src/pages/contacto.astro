@@ -4,7 +4,7 @@ import Backdrop from '../components/Backdrop.astro';
 import FormField from '../components/FormField.astro';
 import { site } from '../data/site';
 import { interests } from '../data/content';
-import { telHref, mailtoHref } from '../lib/links';
+import { telHref, mailtoHref, url } from '../lib/links';
 
 // Empty while the addresses are pending: the mail client then opens with the
 // message intact but no recipient, rather than a literal "undefined".
@@ -113,7 +113,8 @@ const primaryEmail = site.emails[0] ?? '';
 
           <p class="text-xs leading-relaxed text-ink-400">
             Al enviar aceptas que Firmesa use tus datos únicamente para dar respuesta a esta
-            solicitud.
+            solicitud. Consulta
+            nuestro <a href={url('/aviso-de-privacidad/')} class="font-semibold underline hover:text-brand-600">aviso de privacidad</a>.
           </p>
         </form>
       </div>
