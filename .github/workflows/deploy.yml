@@ -22,6 +22,7 @@ env:
   PREVIEWS: |
     edits/seleccion-v4 v4
     edits/estaciones-v5 v5
+    edits/v6 v6
 
 jobs:
   build:
